@@ -1,0 +1,115 @@
+{
+  "expect": [],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B"
+      },
+      "c": {
+        "name": "C"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            "b"
+          ],
+          [
+            null,
+            "c",
+            null
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "c"
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "reply"
+          }
+        ],
+        "zones": [
+          {
+            "id": "z",
+            "label": "Zone",
+            "contains": [
+              "c"
+            ]
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "send",
+                "from": "a",
+                "to": "c",
+                "label": "request",
+                "kind": "data"
+              },
+              {
+                "type": "send",
+                "from": "c",
+                "to": "b",
+                "label": "reply",
+                "kind": "ack"
+              }
+            ],
+            "why": {
+              "provenance": "sourced",
+              "text": "Because the source says so.",
+              "ref": "1.2"
+            }
+          },
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "note",
+                "node": "c",
+                "text": "done"
+              }
+            ],
+            "why": {
+              "decision": "d1"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

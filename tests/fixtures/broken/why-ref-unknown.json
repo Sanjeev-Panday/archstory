@@ -1,0 +1,170 @@
+{
+  "expect": [
+    "WHY_REF_UNKNOWN",
+    "STEP_REF_UNKNOWN",
+    "NODE_REF_UNKNOWN"
+  ],
+  "note": "Every ref form that resolves is in decisions (no problem); the steps and node use ones that do not: an unknown source, an unknown section of a known source, and a section of an unknown source.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Decision d1",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "notes"
+      }
+    },
+    {
+      "id": "d2",
+      "title": "Decision d2",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "notes:s-2"
+      }
+    },
+    {
+      "id": "d3",
+      "title": "Decision d3",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "notes:2"
+      }
+    },
+    {
+      "id": "d4",
+      "title": "Decision d4",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "s-1"
+      }
+    },
+    {
+      "id": "d5",
+      "title": "Decision d5",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "1"
+      }
+    },
+    {
+      "id": "d6",
+      "title": "Decision d6",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "design:s-overview"
+      }
+    },
+    {
+      "id": "d7",
+      "title": "Decision d7",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "design"
+      }
+    }
+  ],
+  "sourceIndex": {
+    "version": 2,
+    "sources": [
+      {
+        "id": "design",
+        "kind": "design",
+        "from": "design.md",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sections": [
+          {
+            "id": "s-1",
+            "number": "1",
+            "title": "Purpose",
+            "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "s-overview",
+            "title": "Overview",
+            "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ]
+      },
+      {
+        "id": "notes",
+        "kind": "notes",
+        "from": "call.md",
+        "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "sections": [
+          {
+            "id": "s-2",
+            "number": "2",
+            "title": "Retries",
+            "hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      }
+    ]
+  },
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A",
+        "details": {
+          "does": [
+            "Something"
+          ],
+          "ref": "nope:s-1"
+        }
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a"
+          ]
+        ],
+        "edges": []
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Unknown source",
+            "text": "Something happens.",
+            "actions": [],
+            "why": {
+              "provenance": "sourced",
+              "text": "The source says so.",
+              "ref": "nope"
+            }
+          },
+          {
+            "title": "Unknown section",
+            "text": "Something happens.",
+            "actions": [],
+            "ref": "notes:s-9"
+          }
+        ]
+      }
+    ]
+  }
+}

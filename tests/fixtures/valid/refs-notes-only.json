@@ -1,0 +1,105 @@
+{
+  "expect": [],
+  "note": "A project whose only source is discussion notes: whys cite the whole source and a section of it.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Decision d1",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "notes"
+      }
+    },
+    {
+      "id": "d2",
+      "title": "Decision d2",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "notes:s-2"
+      }
+    },
+    {
+      "id": "d3",
+      "title": "Decision d3",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "call"
+      }
+    }
+  ],
+  "sourceIndex": {
+    "version": 2,
+    "sources": [
+      {
+        "id": "notes",
+        "kind": "notes",
+        "from": "call.md",
+        "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "sections": [
+          {
+            "id": "s-2",
+            "number": "2",
+            "title": "Retries",
+            "hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      },
+      {
+        "id": "call",
+        "kind": "notes",
+        "hash": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "sections": []
+      }
+    ]
+  },
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a"
+          ]
+        ],
+        "edges": []
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [],
+            "why": {
+              "decision": "d1"
+            }
+          },
+          {
+            "title": "Other",
+            "text": "Something happens.",
+            "actions": [],
+            "ref": "notes:2"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../../schema/json/story.schema.json",
+  "id": "order",
+  "name": "Place an order",
+  "summary": "The order and its email are saved together; the email is sent a moment later, outside checkout.",
+  "steps": [
+    {
+      "title": "Customer places an order",
+      "text": "The customer submits the order and the Order Service validates it.",
+      "why": {
+        "provenance": "sourced",
+        "text": "Today the email is sent inside this request, so a slow or failed email provider makes checkout slow or fail.",
+        "ref": "1"
+      },
+      "actions": [{ "type": "send", "from": "customer", "to": "order", "label": "POST /orders", "kind": "data" }]
+    },
+    {
+      "title": "Order and email saved together",
+      "text": "In one transaction, the Order Service inserts the order and a PENDING row in notification_outbox.",
+      "why": { "decision": "outbox-table" },
+      "actions": [
+        { "type": "send", "from": "order", "to": "db", "label": "order + outbox row", "kind": "data" },
+        {
+          "type": "addRow",
+          "id": "n-101",
+          "values": { "id": "n-101", "order": "o-5001", "status": "PENDING", "attempts": "0", "next": "now" }
+        }
+      ]
+    },
+    {
+      "title": "Checkout returns",
+      "text": "The transaction commits and the customer gets success straight away.",
+      "why": {
+        "provenance": "sourced",
+        "text": "Checkout no longer waits for email, so the email provider's speed no longer affects it.",
+        "ref": "3.1"
+      },
+      "actions": [
+        { "type": "send", "from": "db", "to": "order", "label": "committed", "kind": "ack" },
+        { "type": "send", "from": "order", "to": "customer", "label": "201 Created", "kind": "ack" }
+      ]
+    },
+    {
+      "title": "Notifier claims the row",
+      "text": "Within 2 seconds, a Notifier replica claims up to 50 due PENDING rows. SKIP LOCKED means the other replica never takes the same row.",
+      "why": { "decision": "polling" },
+      "ref": "3.2",
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "db", "label": "claim ≤ 50", "kind": "signal" },
+        { "type": "send", "from": "db", "to": "notifier", "label": "n-101", "kind": "data" }
+      ]
+    },
+    {
+      "title": "Email sent",
+      "text": "The Notifier sends the email, passing the order id as the provider's idempotency key.",
+      "why": {
+        "provenance": "sourced",
+        "text": "With the order id as idempotency key, a retry can never send a second email.",
+        "ref": "3.2"
+      },
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "email", "label": "email · key o-5001", "kind": "data" },
+        { "type": "send", "from": "email", "to": "notifier", "label": "accepted", "kind": "ack" }
+      ]
+    },
+    {
+      "title": "Marked sent",
+      "text": "The Notifier marks the row SENT. The customer has their confirmation well within a minute.",
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "db", "label": "status = SENT", "kind": "data" },
+        { "type": "setCell", "row": "n-101", "column": "status", "value": "SENT" }
+      ]
+    }
+  ]
+}

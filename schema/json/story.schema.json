@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Path to the JSON Schema, for editor completion.",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Button label."
+    },
+    "summary": {
+      "type": "string"
+    },
+    "init": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "description": "Chips that override the defaults by label, or are added.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "warn",
+                  "crit",
+                  "info",
+                  "muted"
+                ],
+                "description": "Chip colour: ok green, warn amber, crit red, info blue, muted grey."
+              }
+            },
+            "required": [
+              "label",
+              "value",
+              "tone"
+            ],
+            "additionalProperties": false,
+            "description": "A status chip above the canvas, e.g. Circuit: closed."
+          }
+        },
+        "down": {
+          "description": "Nodes shown unavailable at the start.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+          }
+        },
+        "warn": {
+          "description": "Nodes shown with a warning colour at the start.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+          }
+        },
+        "alerts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "level": {
+                "type": "string",
+                "enum": [
+                  "warn",
+                  "crit"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "level",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "rows": {
+          "description": "Table rows at the start.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Unique row id; setCell and removeRow refer to it."
+              },
+              "values": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                },
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "description": "Cell values by column key."
+              }
+            },
+            "required": [
+              "id",
+              "values"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false,
+      "description": "Starting state for a story."
+    },
+    "steps": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What happens, in plain language. One idea per step."
+          },
+          "why": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "decision": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                    "description": "Id of a decision in decisions.json. Prefer this over inline text when a decision explains the step."
+                  }
+                },
+                "required": [
+                  "decision"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provenance": {
+                        "type": "string",
+                        "const": "sourced",
+                        "description": "Stated in the source document."
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The reason, in plain language, one or two sentences."
+                      },
+                      "ref": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Source or section that states it: a section number or id of the design ('7.6.6', 's-7-6-6'), '<source>:<section>' ('notes:2'), or a whole source ('notes')."
+                      }
+                    },
+                    "required": [
+                      "provenance",
+                      "text",
+                      "ref"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provenance": {
+                        "type": "string",
+                        "const": "confirmed",
+                        "description": "The user confirmed it."
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The reason, in plain language, one or two sentences."
+                      },
+                      "confirmedBy": {
+                        "description": "The user's own wording, when it adds something.",
+                        "type": "string"
+                      },
+                      "ref": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "provenance",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provenance": {
+                        "type": "string",
+                        "const": "inferred",
+                        "description": "Best reading, not stated in the source. Not allowed in a release build until accepted."
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The reason, in plain language, one or two sentences."
+                      },
+                      "basis": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "What the inference is based on."
+                      },
+                      "accepted": {
+                        "description": "Set only when the user has accepted the inference.",
+                        "type": "boolean"
+                      },
+                      "ref": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "provenance",
+                      "text",
+                      "basis"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "provenance": {
+                        "type": "string",
+                        "const": "missing",
+                        "description": "Unknown. Holds a question for the user. Fails a release build."
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "question": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "The question to ask the user."
+                      }
+                    },
+                    "required": [
+                      "provenance",
+                      "question"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            ],
+            "description": "Design reason with provenance, or a reference to a decision."
+          },
+          "ref": {
+            "description": "Source section for the step as a whole: '7.6.6', 's-7-6-6', '<source>:<section>' ('notes:2') or a whole source ('notes').",
+            "type": "string"
+          },
+          "view": {
+            "description": "View to show. Defaults to the previous step's view.",
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          },
+          "focus": {
+            "description": "Boxes to highlight. Defaults to the boxes the sends touch.",
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+            }
+          },
+          "actions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "description": "Played in order. 1-4 packets per step."
+          }
+        },
+        "required": [
+          "title",
+          "text",
+          "actions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "id",
+    "name",
+    "steps"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "send"
+            },
+            "from": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Cell id in the step's view."
+            },
+            "to": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Cell id in the step's view. The view needs an edge between from and to (in either direction)."
+            },
+            "label": {
+              "type": "string",
+              "description": "Short packet label, a few words."
+            },
+            "kind": {
+              "type": "string",
+              "enum": [
+                "data",
+                "ack",
+                "signal",
+                "error"
+              ],
+              "description": "Packet colour: data (a record), ack (success), signal (control), error (failure)."
+            },
+            "drop": {
+              "description": "Packet fades halfway: a failed call.",
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "from",
+            "to",
+            "label",
+            "kind"
+          ],
+          "additionalProperties": false,
+          "description": "Animate a packet along an edge."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "note"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Cell id in the step's view."
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "node",
+            "text"
+          ],
+          "additionalProperties": false,
+          "description": "Short callout above a box."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "wait"
+            },
+            "ms": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 10000
+            }
+          },
+          "required": [
+            "type",
+            "ms"
+          ],
+          "additionalProperties": false,
+          "description": "Pause."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "parallel"
+            },
+            "actions": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema0"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "actions"
+          ],
+          "additionalProperties": false,
+          "description": "Run several actions at the same time."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "fact"
+            },
+            "label": {
+              "type": "string",
+              "minLength": 1
+            },
+            "value": {
+              "type": "string"
+            },
+            "tone": {
+              "type": "string",
+              "enum": [
+                "ok",
+                "warn",
+                "crit",
+                "info",
+                "muted"
+              ],
+              "description": "Chip colour: ok green, warn amber, crit red, info blue, muted grey."
+            }
+          },
+          "required": [
+            "type",
+            "label",
+            "value",
+            "tone"
+          ],
+          "additionalProperties": false,
+          "description": "Set a status chip. A new label is added at the end; an existing one keeps its place."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "down"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Node id (from the node catalogue): every cell showing that node changes."
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false,
+          "description": "Show a box as unavailable."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "up"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Node id (from the node catalogue): every cell showing that node changes."
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false,
+          "description": "Show a box as available again."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "warnOn"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Node id (from the node catalogue): every cell showing that node changes."
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false,
+          "description": "Show a box with a warning colour."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "warnOff"
+            },
+            "node": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Node id (from the node catalogue): every cell showing that node changes."
+            }
+          },
+          "required": [
+            "type",
+            "node"
+          ],
+          "additionalProperties": false,
+          "description": "Clear a box's warning colour."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "alert"
+            },
+            "level": {
+              "type": "string",
+              "enum": [
+                "warn",
+                "crit"
+              ]
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "type",
+            "level",
+            "text"
+          ],
+          "additionalProperties": false,
+          "description": "Show an alert in the step card."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "clearAlerts"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "description": "Clear all alerts."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "addRow"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Unique row id; setCell and removeRow refer to it."
+            },
+            "values": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+              },
+              "additionalProperties": {
+                "type": "string"
+              },
+              "description": "Cell values by column key."
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "values"
+          ],
+          "additionalProperties": false,
+          "description": "Add a row to the live table."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "setCell"
+            },
+            "row": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Row id."
+            },
+            "column": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+              "description": "Column key."
+            },
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "row",
+            "column",
+            "value"
+          ],
+          "additionalProperties": false,
+          "description": "Change one cell, e.g. a status moving from PENDING to SENT."
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "const": "removeRow"
+            },
+            "row": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Row id."
+            }
+          },
+          "required": [
+            "type",
+            "row"
+          ],
+          "additionalProperties": false,
+          "description": "Remove a row from the live table."
+        }
+      ]
+    }
+  }
+}

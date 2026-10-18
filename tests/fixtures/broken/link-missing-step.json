@@ -1,0 +1,67 @@
+{
+  "expect": [
+    "LINK_MISSING_STEP"
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a"
+          ]
+        ],
+        "edges": []
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "sec",
+        "title": "Notes",
+        "items": [
+          {
+            "title": "Item",
+            "text": "See it.",
+            "link": {
+              "story": "s",
+              "step": 5
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

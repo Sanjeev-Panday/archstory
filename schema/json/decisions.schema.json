@@ -1,0 +1,179 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Short name, e.g. 'Outbox table instead of a message queue'."
+          },
+          "choice": {
+            "type": "string",
+            "minLength": 1,
+            "description": "What was decided."
+          },
+          "why": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "provenance": {
+                    "type": "string",
+                    "const": "sourced",
+                    "description": "Stated in the source document."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The reason, in plain language, one or two sentences."
+                  },
+                  "ref": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Source or section that states it: a section number or id of the design ('7.6.6', 's-7-6-6'), '<source>:<section>' ('notes:2'), or a whole source ('notes')."
+                  }
+                },
+                "required": [
+                  "provenance",
+                  "text",
+                  "ref"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provenance": {
+                    "type": "string",
+                    "const": "confirmed",
+                    "description": "The user confirmed it."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The reason, in plain language, one or two sentences."
+                  },
+                  "confirmedBy": {
+                    "description": "The user's own wording, when it adds something.",
+                    "type": "string"
+                  },
+                  "ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provenance",
+                  "text"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provenance": {
+                    "type": "string",
+                    "const": "inferred",
+                    "description": "Best reading, not stated in the source. Not allowed in a release build until accepted."
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The reason, in plain language, one or two sentences."
+                  },
+                  "basis": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "What the inference is based on."
+                  },
+                  "accepted": {
+                    "description": "Set only when the user has accepted the inference.",
+                    "type": "boolean"
+                  },
+                  "ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "provenance",
+                  "text",
+                  "basis"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "provenance": {
+                    "type": "string",
+                    "const": "missing",
+                    "description": "Unknown. Holds a question for the user. Fails a release build."
+                  },
+                  "text": {
+                    "type": "string"
+                  },
+                  "question": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "The question to ask the user."
+                  }
+                },
+                "required": [
+                  "provenance",
+                  "question"
+                ],
+                "additionalProperties": false
+              }
+            ],
+            "description": "Why, with provenance."
+          },
+          "alternatives": {
+            "description": "Options considered and rejected.",
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "option": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "rejectedBecause": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "option",
+                "rejectedBecause"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "choice",
+          "why"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "decisions"
+  ],
+  "additionalProperties": false
+}

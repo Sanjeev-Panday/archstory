@@ -1,0 +1,142 @@
+{
+  "$schema": "../../../../schema/json/diagram.schema.json",
+  "id": "order-notifications",
+  "title": "Order Notifications",
+  "group": "Overview",
+  "eyebrow": "Example · design §2–5",
+  "description": "Order confirmation emails move out of the checkout request. The Order Service writes an outbox row with the order; a separate Notifier sends the email.",
+  "nodes": {
+    "customer": {
+      "name": "Customer",
+      "kind": "external",
+      "sub": "places an order",
+      "details": { "does": ["Places orders and expects a confirmation email within one minute."], "ref": "1" }
+    },
+    "order": {
+      "name": "Order Service",
+      "kind": "changed",
+      "sub": "saves order + outbox row",
+      "details": {
+        "runs": "Existing service",
+        "does": [
+          "Saves the order, as today.",
+          "No longer calls the email provider.",
+          "Writes a notification_outbox row in the same transaction as the order."
+        ],
+        "ref": "2.1"
+      }
+    },
+    "db": {
+      "name": "Orders database",
+      "kind": "changed",
+      "sub": "+ notification_outbox",
+      "details": {
+        "runs": "Existing PostgreSQL",
+        "does": ["Gains one table: notification_outbox (status PENDING, SENT or FAILED, attempts, next_attempt_at)."],
+        "ref": "2.4"
+      }
+    },
+    "notifier": {
+      "name": "Notifier",
+      "kind": "new",
+      "sub": "2 replicas · polls every 2 s",
+      "details": {
+        "runs": "New worker, two replicas",
+        "does": [
+          "Claims due PENDING rows with FOR UPDATE SKIP LOCKED, so two replicas never send the same row.",
+          "Sends each email, then marks the row SENT.",
+          "On failure, backs off and retries; after 10 attempts marks the row FAILED."
+        ],
+        "ref": "2.2"
+      }
+    },
+    "email": {
+      "name": "Email Provider",
+      "kind": "external",
+      "sub": { "fact": "Email provider", "fallback": "up", "template": "third-party API · {value}" },
+      "details": {
+        "runs": "Third-party email API",
+        "does": ["Accepts a message and returns an id.", "Usually fast, but has had outages of up to 30 minutes."],
+        "ref": "2.3"
+      }
+    },
+    "sms": {
+      "name": "SMS worker",
+      "kind": "planned",
+      "sub": "phase 2",
+      "details": { "does": ["Reads the same outbox and sends through an SMS provider. Designed, not built in phase 1."], "ref": "6" }
+    }
+  },
+  "views": [
+    {
+      "id": "flow",
+      "title": "Flow",
+      "arrows": true,
+      "rows": [[null, "customer", "email"], ["order", "db", "notifier"], [null, "sms", null]],
+      "zones": [{ "id": "platform", "label": "Our platform", "contains": ["order", "db", "notifier", "sms"] }],
+      "edges": [
+        { "from": "customer", "to": "order", "label": "place order" },
+        { "from": "order", "to": "db" },
+        { "from": "notifier", "to": "db" },
+        { "from": "notifier", "to": "email", "label": "send" },
+        { "from": "db", "to": "sms" }
+      ]
+    }
+  ],
+  "storiesLabel": "Scenario",
+  "stories": ["order", "outage", "failed"],
+  "state": {
+    "facts": [{ "label": "Email provider", "value": "up", "tone": "ok" }],
+    "table": {
+      "title": "notification_outbox",
+      "empty": "No notifications yet. The first row appears when an order is saved.",
+      "columns": [
+        { "key": "id", "label": "id", "mono": true },
+        { "key": "order", "label": "order_id", "mono": true },
+        { "key": "status", "label": "status", "tones": { "PENDING": "warn", "SENT": "ok", "FAILED": "crit" }, "count": true },
+        { "key": "attempts", "label": "attempts" },
+        { "key": "next", "label": "next_attempt_at", "mono": true }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "decisions",
+      "title": "Design decisions",
+      "items": [
+        {
+          "title": "Outbox table instead of a message queue",
+          "badge": "§5.1",
+          "text": "The order and the email-due row are written in one transaction, so neither can exist without the other.",
+          "link": { "story": "order", "step": 1 }
+        },
+        {
+          "title": "Polling every 2 seconds",
+          "badge": "§5.2",
+          "text": "Well inside the one-minute target, with no extra infrastructure.",
+          "link": { "story": "order", "step": 3 }
+        },
+        {
+          "title": "Never retry FAILED rows automatically",
+          "badge": "Open",
+          "badgeKind": "warn",
+          "text": "The design states the rule but not the reason.",
+          "link": { "story": "failed", "step": 1 }
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "title": "Later phases",
+      "items": [
+        {
+          "title": "SMS notifications",
+          "badge": "Phase 2",
+          "badgeKind": "planned",
+          "text": "A second worker reads the same outbox and sends SMS."
+        }
+      ]
+    }
+  ],
+  "legend": "deep"
+}

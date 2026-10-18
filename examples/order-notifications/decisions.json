@@ -1,0 +1,37 @@
+{
+  "$schema": "../../schema/json/decisions.schema.json",
+  "decisions": [
+    {
+      "id": "outbox-table",
+      "title": "Outbox table instead of a message queue",
+      "choice": "Write the notification to a table in the same database, in the same transaction as the order.",
+      "why": {
+        "provenance": "sourced",
+        "text": "Saving the order and recording that an email is due become one atomic fact: a crash can never save one without the other.",
+        "ref": "5.1"
+      },
+      "alternatives": [
+        {
+          "option": "Publish to a message queue after saving the order",
+          "rejectedBecause": "If the service crashed in between, the order would be saved and the message lost."
+        }
+      ]
+    },
+    {
+      "id": "polling",
+      "title": "Polling instead of database notifications",
+      "choice": "The Notifier polls the outbox every 2 seconds.",
+      "why": {
+        "provenance": "sourced",
+        "text": "Two seconds is well inside the one-minute target, and polling needs no extra infrastructure.",
+        "ref": "5.2"
+      },
+      "alternatives": [
+        {
+          "option": "Database notifications",
+          "rejectedBecause": "Needs extra infrastructure; polling already meets the target."
+        }
+      ]
+    }
+  ]
+}

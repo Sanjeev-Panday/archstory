@@ -1,0 +1,76 @@
+{
+  "expect": [
+    "SUB_UNKNOWN_FACT"
+  ],
+  "note": "The box reads a chip nothing ever sets.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A",
+        "sub": {
+          "fact": "Circiut",
+          "fallback": "closed"
+        }
+      },
+      "b": {
+        "name": "B"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            "b"
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "fact",
+                "label": "Circuit",
+                "value": "open",
+                "tone": "crit"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "state": {
+      "facts": []
+    }
+  }
+}

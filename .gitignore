@@ -1,0 +1,17 @@
+.DS_Store
+node_modules/
+shots/
+dist/
+dist-single/
+
+# BMAD planning tools and their output: the maintainer's local workspace, not part of archstory
+.agents/
+_bmad/
+_bmad-output/
+skills-lock.json
+.claude/skills/bmad*
+.claude/skills/bmod*
+.claude/settings.local.json
+
+# Run traces (Epic 8) stay local; events.jsonl is not ignored here
+**/work/runs/*/trace.jsonl

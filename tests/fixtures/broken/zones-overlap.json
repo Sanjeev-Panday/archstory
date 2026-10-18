@@ -1,0 +1,81 @@
+{
+  "expect": [
+    "LAYOUT_ZONES_OVERLAP",
+    "LAYOUT_ZONE_COVERS_BOX"
+  ],
+  "note": "Zone z1 spans a..d, which takes in e, the only member of z2.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "d": {
+        "name": "D"
+      },
+      "e": {
+        "name": "E"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null
+          ],
+          [
+            "e",
+            "d"
+          ]
+        ],
+        "edges": [],
+        "zones": [
+          {
+            "id": "z1",
+            "label": "One",
+            "contains": [
+              "a",
+              "d"
+            ]
+          },
+          {
+            "id": "z2",
+            "label": "Two",
+            "contains": [
+              "e"
+            ]
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

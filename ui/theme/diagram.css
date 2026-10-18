@@ -1,0 +1,82 @@
+/* Styles for boxes, zones, edges, packets and legend swatches inside the React Flow canvas. */
+
+.react-flow { --xy-background-color: var(--bg); --xy-edge-stroke: var(--line); }
+.react-flow__controls button { background: var(--surface); color: var(--ink); border-bottom-color: var(--line); fill: var(--ink); }
+.react-flow__attribution { background: transparent; }
+.react-flow__controls { opacity: 0.6; transition: opacity .2s; }
+.react-flow__controls:hover, .react-flow__controls:focus-within { opacity: 1; }
+.react-flow__attribution a { color: var(--muted); }
+.canvas-bg { --xy-background-pattern-color: var(--line); }
+.react-flow__node-box, .react-flow__node-zone { cursor: default; }
+.react-flow__node-box { cursor: pointer; }
+.hidden-handle { opacity: 0; pointer-events: none; left: 50% !important; top: 50% !important; }
+
+/* Zones */
+.zone { width: 100%; height: 100%; background: var(--zone); border: 1px solid var(--line); border-radius: 12px; position: relative; }
+.zone-inner { background: var(--zone-inner); border-style: dashed; border-color: var(--muted); }
+.zone-label { position: absolute; left: 12px; top: 6px; font: 600 13px var(--font-display); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+/* Boxes */
+.box { width: 100%; height: 100%; background: var(--surface); border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 12px; display: grid; align-content: center; justify-items: start; gap: 2px; position: relative; transition: border-color .2s, background .2s, box-shadow .2s; }
+.box-name { font: 600 16px/1.15 var(--font-display); color: var(--ink); white-space: pre-line; }
+.box-sub { font: 400 11.5px var(--font-mono); color: var(--muted); }
+.box-drill { font: 500 10.5px var(--font-mono); color: var(--accent); }
+.box-tag { position: absolute; top: -9px; right: 8px; font: 500 9.5px var(--font-mono); letter-spacing: 0.06em; padding: 1px 6px; border-radius: 3px; border: 1px solid; background: var(--surface); }
+.t-new { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.t-changed { color: var(--warn); border-color: var(--warn); background: var(--warn-soft); }
+.t-existing { color: var(--ink); border-color: var(--ink); }
+.t-removed { color: var(--crit); border-color: var(--crit); background: var(--crit-soft); }
+.t-planned { color: var(--info); border-color: var(--info); background: var(--info-soft); }
+
+.box.k-new { border-color: var(--accent); border-width: 2px; }
+.box.k-changed { border-color: var(--warn); border-width: 2px; }
+.box.k-external { background: var(--zone); border-color: var(--muted); border-style: dashed; }
+.box.k-external .box-name { color: var(--muted); }
+.box.k-removed { background: transparent; border-color: var(--crit); border-style: dashed; }
+.box.k-removed .box-name { color: var(--crit); text-decoration: line-through; }
+.box.k-planned { border-color: var(--info); border-style: dashed; border-width: 2px; }
+.box.s-down { background: var(--crit-soft); border-color: var(--crit); border-style: dashed; }
+.box.s-down .box-sub { color: var(--crit); }
+.box.s-warn { background: var(--warn-soft); border-color: var(--warn); }
+.box.s-warn .box-sub { color: var(--warn); }
+.box.is-focus { background: var(--accent-soft); border-color: var(--accent); border-width: 3px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+.box.is-selected { outline: 2px solid var(--info); outline-offset: 3px; }
+.box-note { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); background: var(--ink); color: var(--surface); font: 500 11.5px var(--font-mono); padding: 3px 9px; border-radius: 11px; white-space: nowrap; z-index: 10; animation: note-in .2s ease-out; }
+@keyframes note-in { from { opacity: 0; transform: translate(-50%, 4px); } to { opacity: 1; transform: translate(-50%, 0); } }
+
+/* Edges */
+.edge { stroke: var(--line); stroke-width: 2; }
+.edge-wan { stroke-dasharray: 7 5; }
+.edge-hidden { stroke-dasharray: 3 4; }
+.edge-down { stroke: var(--crit); opacity: 0.6; }
+.edge-active { stroke: var(--accent); stroke-width: 2.6; }
+.react-flow__arrowhead polyline { stroke: var(--line); fill: var(--line); }
+.edge-label { position: absolute; pointer-events: none; font: 500 11px var(--font-mono); color: var(--muted); background: color-mix(in srgb, var(--bg) 85%, transparent); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+
+/* Packets */
+.packet { position: absolute; pointer-events: none; font: 500 11.5px var(--font-mono); padding: 2px 10px; border-radius: 11px; border: 1.5px solid; white-space: nowrap; z-index: 20; }
+.packet.k-data { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.packet.k-ack { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+.packet.k-signal { background: var(--info-soft); border-color: var(--info); color: var(--info); }
+.packet.k-error { background: var(--crit-soft); border-color: var(--crit); color: var(--crit); }
+
+/* Legend */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 18px; height: 12px; border-radius: 3px; display: inline-block; border: 2px solid; }
+.sw-packet-data { background: var(--accent); border-color: var(--accent); border-radius: 6px !important; }
+.sw-packet-ack { background: var(--ok-soft); border-color: var(--ok); border-radius: 6px !important; }
+.sw-packet-signal { background: var(--info-soft); border-color: var(--info); border-radius: 6px !important; }
+.sw-packet-error { background: var(--crit-soft); border-color: var(--crit); border-radius: 6px !important; }
+.sw-existing { border-color: var(--ink); }
+.sw-changed { border-color: var(--warn); background: var(--warn-soft); }
+.sw-new { border-color: var(--accent); background: var(--accent-soft); }
+.sw-removed { border-color: var(--crit); border-style: dashed !important; }
+.sw-planned { border-color: var(--info); border-style: dashed !important; background: var(--info-soft); }
+.sw-external { border-color: var(--muted); border-style: dashed !important; background: var(--zone); }
+
+@media (max-width: 759px) {
+  .box { padding: 6px 8px; }
+  .box-name { font-size: 14px; }
+  .box-sub { font-size: 10.5px; }
+}

@@ -1,0 +1,62 @@
+{
+  "expect": [
+    "LAYOUT_LABEL_OVERLAPS_BOX"
+  ],
+  "note": "Neighbouring cells leave no room for a label.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            "b"
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b",
+            "label": "a long label here"
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

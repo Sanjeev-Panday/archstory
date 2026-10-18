@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "description": "Path to the JSON Schema, for editor completion.",
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+      "description": "Also the folder name and URL route."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "group": {
+      "description": "Heading on the index page, e.g. 'Overview' or 'Deep dives'.",
+      "type": "string"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nodes": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+        "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sub": {
+            "description": "Second line in the box: fixed text, or bound to a status chip.",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "fact": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Chip label to read."
+                  },
+                  "fallback": {
+                    "description": "Used when the chip is not set.",
+                    "type": "string"
+                  },
+                  "cases": {
+                    "description": "Map a chip value to the text shown.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string"
+                    }
+                  },
+                  "otherwise": {
+                    "description": "Shown when cases has no entry for the value.",
+                    "type": "string"
+                  },
+                  "template": {
+                    "description": "Text around the value, e.g. 'store {value} of limit'.",
+                    "type": "string",
+                    "pattern": "\\{value\\}"
+                  }
+                },
+                "required": [
+                  "fact"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "component",
+              "existing",
+              "changed",
+              "new",
+              "external",
+              "removed",
+              "planned"
+            ],
+            "description": "Box style. 'component' is neutral; the others are change-status styles: existing, changed, new, external (outside this view), removed (moved out), planned (designed but deferred)."
+          },
+          "details": {
+            "description": "Shown when the box is selected.",
+            "type": "object",
+            "properties": {
+              "runs": {
+                "description": "One line: where or how it runs.",
+                "type": "string"
+              },
+              "does": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "description": "Responsibilities, one per bullet."
+              },
+              "ref": {
+                "description": "Source section: a section number or id of the design ('7.6.6', 's-7-6-6'), '<source>:<section>' ('notes:2'), or a whole source ('notes').",
+                "type": "string"
+              }
+            },
+            "required": [
+              "does"
+            ],
+            "additionalProperties": false
+          },
+          "drill": {
+            "description": "Id of another view to open from this box.",
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "description": "Node catalogue, keyed by node id."
+    },
+    "views": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Tab label."
+          },
+          "level": {
+            "description": "e.g. 'L2', 'L3' for C4 levels.",
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "rows": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                    "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                        "description": "Unique within the view. Stories refer to this id."
+                      },
+                      "node": {
+                        "description": "Node id when it differs from the cell id (same node shown twice).",
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                      },
+                      "label": {
+                        "description": "Overrides the node name in this cell. '\\n' breaks the line.",
+                        "type": "string"
+                      },
+                      "span": {
+                        "description": "Columns to span.",
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4
+                      },
+                      "kind": {
+                        "description": "Overrides the node's kind in this view.",
+                        "type": "string",
+                        "enum": [
+                          "component",
+                          "existing",
+                          "changed",
+                          "new",
+                          "external",
+                          "removed",
+                          "planned"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A node id, a richer cell, or null for an empty cell."
+              }
+            },
+            "description": "Rows of cells on one shared column grid. Aim for at most 3 columns and 6 rows."
+          },
+          "compactRows": {
+            "description": "Alternative grid for phones; required above 3 columns.",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                    "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                        "description": "Unique within the view. Stories refer to this id."
+                      },
+                      "node": {
+                        "description": "Node id when it differs from the cell id (same node shown twice).",
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$"
+                      },
+                      "label": {
+                        "description": "Overrides the node name in this cell. '\\n' breaks the line.",
+                        "type": "string"
+                      },
+                      "span": {
+                        "description": "Columns to span.",
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 4
+                      },
+                      "kind": {
+                        "description": "Overrides the node's kind in this view.",
+                        "type": "string",
+                        "enum": [
+                          "component",
+                          "existing",
+                          "changed",
+                          "new",
+                          "external",
+                          "removed",
+                          "planned"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "id"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "A node id, a richer cell, or null for an empty cell."
+              }
+            }
+          },
+          "edges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "from": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                },
+                "to": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                },
+                "label": {
+                  "description": "Leave out on short edges between neighbouring cells.",
+                  "type": "string"
+                },
+                "style": {
+                  "description": "Dashed line, e.g. a WAN link.",
+                  "type": "string",
+                  "const": "wan"
+                },
+                "hidden": {
+                  "description": "Only drawn while a packet travels along it.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "zones": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                  "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "contains": {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                    "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                  },
+                  "description": "Cell ids, or ids of zones listed earlier (inner zones first)."
+                },
+                "inner": {
+                  "description": "Lighter, dashed style for a zone inside another.",
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "contains"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "arrows": {
+            "description": "Draw arrowheads (call direction).",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "rows",
+          "edges"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "storiesLabel": {
+      "description": "e.g. 'Scenario' or 'Trace a flow'.",
+      "type": "string"
+    },
+    "state": {
+      "type": "object",
+      "properties": {
+        "facts": {
+          "description": "Chips every story starts with.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              },
+              "tone": {
+                "type": "string",
+                "enum": [
+                  "ok",
+                  "warn",
+                  "crit",
+                  "info",
+                  "muted"
+                ],
+                "description": "Chip colour: ok green, warn amber, crit red, info blue, muted grey."
+              }
+            },
+            "required": [
+              "label",
+              "value",
+              "tone"
+            ],
+            "additionalProperties": false,
+            "description": "A status chip above the canvas, e.g. Circuit: closed."
+          }
+        },
+        "table": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Usually the table or store name, e.g. 'notification_outbox'."
+            },
+            "columns": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                    "description": "Used by addRow values and setCell."
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Column heading, e.g. 'status' or 'order_id'."
+                  },
+                  "mono": {
+                    "description": "Monospace, for ids and timestamps.",
+                    "type": "boolean"
+                  },
+                  "tones": {
+                    "description": "Show values as coloured chips, e.g. { \"SENT\": \"ok\", \"FAILED\": \"crit\" }.",
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "warn",
+                        "crit",
+                        "info",
+                        "muted"
+                      ],
+                      "description": "Chip colour: ok green, warn amber, crit red, info blue, muted grey."
+                    }
+                  },
+                  "count": {
+                    "description": "Show a count per value above the table (needs tones).",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "empty": {
+              "description": "Shown when there are no rows.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "columns"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+            "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string"
+          },
+          "items": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "badge": {
+                  "type": "string"
+                },
+                "badgeKind": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "enum": [
+                        "component",
+                        "existing",
+                        "changed",
+                        "new",
+                        "external",
+                        "removed",
+                        "planned"
+                      ],
+                      "description": "Box style. 'component' is neutral; the others are change-status styles: existing, changed, new, external (outside this view), removed (moved out), planned (designed but deferred)."
+                    },
+                    {
+                      "type": "string",
+                      "enum": [
+                        "warn",
+                        "crit",
+                        "ok"
+                      ]
+                    }
+                  ]
+                },
+                "link": {
+                  "description": "'See it' jump to a story step.",
+                  "type": "object",
+                  "properties": {
+                    "story": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+                      "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+                    },
+                    "step": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991,
+                      "description": "Zero-based."
+                    }
+                  },
+                  "required": [
+                    "story",
+                    "step"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "title",
+                "text"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "items"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "legend": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "deep",
+            "change",
+            "packet"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "swatch": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "label",
+              "swatch"
+            ],
+            "additionalProperties": false
+          }
+        }
+      ],
+      "description": "A preset name or an explicit list."
+    },
+    "lintIgnore": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1
+          },
+          "path": {
+            "description": "Limit to one path; omit for the whole diagram.",
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Why the rule does not apply here."
+          }
+        },
+        "required": [
+          "code",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "stories": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_-]*$",
+        "description": "Identifier: letters, digits, '-' or '_', starting with a letter. Unique in its scope."
+      },
+      "description": "Story ids in button order; each is stories/<id>.json."
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "description",
+    "nodes",
+    "views",
+    "stories"
+  ],
+  "additionalProperties": false
+}

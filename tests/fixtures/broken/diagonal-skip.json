@@ -1,0 +1,72 @@
+{
+  "expect": [
+    "LAYOUT_DIAGONAL_SKIP"
+  ],
+  "note": "a \u2192 c is diagonal across two rows (nothing in the way, but it reads badly).",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "c": {
+        "name": "C"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            null
+          ],
+          [
+            null,
+            null,
+            "c"
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "c"
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

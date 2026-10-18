@@ -1,0 +1,119 @@
+{
+  "version": 2,
+  "sources": [
+    {
+      "id": "design",
+      "kind": "design",
+      "hash": "673ad66beb094af5e3a4349680fddb2c612d28eb080dc1d8b911972fe453db4a",
+      "sections": [
+        {
+          "id": "s-order-notifications-design",
+          "title": "Order Notifications: Design",
+          "hash": "841330b22ebdd05d890241b062500768486ed623031fe680b6bd1abf48d5e4d2"
+        },
+        {
+          "id": "s-1",
+          "number": "1",
+          "title": "Purpose",
+          "hash": "e98cdd70cd677acd793d3a038e021875846d4cfcc1c38d47eebb8cd07f57c5d6"
+        },
+        {
+          "id": "s-2",
+          "number": "2",
+          "title": "Components",
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "s-2-1",
+          "number": "2.1",
+          "title": "Order Service (existing, changed)",
+          "hash": "4f600c7d7bcf1f634f7c760bab0cb16f4f704df421688588f1bb2368ef0655e1"
+        },
+        {
+          "id": "s-2-2",
+          "number": "2.2",
+          "title": "Notifier (new)",
+          "hash": "e3a66c7528a6aa84d2e09512ba39eca7c2075598b6c707d5459051f95c393056"
+        },
+        {
+          "id": "s-2-3",
+          "number": "2.3",
+          "title": "Email Provider (external)",
+          "hash": "674794be347b20a2e47be8bbe700f824823a759e2dc693d4f4c0a484656777d1"
+        },
+        {
+          "id": "s-2-4",
+          "number": "2.4",
+          "title": "Orders database (existing, changed)",
+          "hash": "6cee7f307113a769a9d8ba61873b38322916e12e783bf9d7aa35f8112922b992"
+        },
+        {
+          "id": "s-3",
+          "number": "3",
+          "title": "Flows",
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "s-3-1",
+          "number": "3.1",
+          "title": "Place an order",
+          "hash": "1f83a59a082a39f4b7d4835856262206872ffbfcd4de4b55e922d3aafc65a073"
+        },
+        {
+          "id": "s-3-2",
+          "number": "3.2",
+          "title": "Send the confirmation",
+          "hash": "1014526457e20268d37b2751aa3e7a3f6e549b97ebffe78a088121d0b881e7d0"
+        },
+        {
+          "id": "s-4",
+          "number": "4",
+          "title": "Failures",
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "s-4-1",
+          "number": "4.1",
+          "title": "Email Provider down",
+          "hash": "8c8750a5bf07ccb977af1f81b485d297afa318084458e72216b51439a58af6fc"
+        },
+        {
+          "id": "s-4-2",
+          "number": "4.2",
+          "title": "Notifier crashes mid-send",
+          "hash": "3d92144b11be264d18b4d1d0d5f4c835db32c45ac4f4d5c81b9d4cfb418d1b63"
+        },
+        {
+          "id": "s-4-3",
+          "number": "4.3",
+          "title": "Too many attempts",
+          "hash": "d793807866124f2f685e09b5ab3ad0f4f8a14a3cc2a7a0b96692db665fbbc4ad"
+        },
+        {
+          "id": "s-5",
+          "number": "5",
+          "title": "Decisions",
+          "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "id": "s-5-1",
+          "number": "5.1",
+          "title": "Outbox table instead of a message queue",
+          "hash": "191da6968e31de20fc202c7d680a52a60d473d8c1f15257436c7c2894c7e2a77"
+        },
+        {
+          "id": "s-5-2",
+          "number": "5.2",
+          "title": "Polling instead of database notifications",
+          "hash": "bd4b12d5ae5b2fe1b5962c664cc6f884b13187d818c603a0b19bbe2c839c14e2"
+        },
+        {
+          "id": "s-6",
+          "number": "6",
+          "title": "Later phases",
+          "hash": "a0577ede9d780899fcfaeb1b85055cf6f9eb4a37e6869814981235bd6430ad08"
+        }
+      ]
+    }
+  ]
+}

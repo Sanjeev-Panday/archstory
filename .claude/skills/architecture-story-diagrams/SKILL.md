@@ -1,0 +1,1 @@
+../../../skills/architecture-story-diagrams/SKILL.md

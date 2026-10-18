@@ -1,0 +1,48 @@
+{
+  "$schema": "../../../../../schema/json/story.schema.json",
+  "id": "failed",
+  "name": "Gives up after 10 attempts",
+  "summary": "A long outage: after the tenth failed attempt the row is marked FAILED and support is alerted.",
+  "init": {
+    "down": ["email"],
+    "facts": [{ "label": "Email provider", "value": "down", "tone": "crit" }],
+    "rows": [
+      { "id": "n-104", "values": { "id": "n-104", "order": "o-5004", "status": "PENDING", "attempts": "9", "next": "now" } }
+    ]
+  },
+  "steps": [
+    {
+      "title": "Tenth attempt fails",
+      "text": "The provider has been down a long time. The Notifier's tenth attempt for this row fails.",
+      "ref": "4.3",
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "email", "label": "email", "kind": "error", "drop": true },
+        { "type": "setCell", "row": "n-104", "column": "attempts", "value": "10" }
+      ]
+    },
+    {
+      "title": "Marked FAILED",
+      "text": "After 10 failed attempts the row is set to FAILED and an alert goes to the support team.",
+      "why": {
+        "provenance": "missing",
+        "question": "Why are FAILED rows never retried automatically, even after the provider recovers?"
+      },
+      "ref": "4.3",
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "db", "label": "status = FAILED", "kind": "error" },
+        { "type": "setCell", "row": "n-104", "column": "status", "value": "FAILED" },
+        { "type": "alert", "level": "crit", "text": "Order o-5004: confirmation email failed after 10 attempts" }
+      ]
+    },
+    {
+      "title": "Provider recovers, row stays FAILED",
+      "text": "Even after the provider recovers, the Notifier skips FAILED rows. Someone has to act on the alert.",
+      "ref": "4.3",
+      "actions": [
+        { "type": "up", "node": "email" },
+        { "type": "fact", "label": "Email provider", "value": "up", "tone": "ok" },
+        { "type": "note", "node": "notifier", "text": "FAILED rows skipped" }
+      ]
+    }
+  ]
+}

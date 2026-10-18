@@ -1,0 +1,75 @@
+{
+  "$schema": "../../../../../schema/json/story.schema.json",
+  "id": "outage",
+  "name": "Email provider down",
+  "summary": "The provider goes down for several minutes. Checkout is unaffected; emails wait and go out on recovery.",
+  "steps": [
+    {
+      "title": "Provider goes down",
+      "text": "The email provider has an outage. It has had outages of up to 30 minutes.",
+      "ref": "2.3",
+      "actions": [{ "type": "down", "node": "email" }, { "type": "fact", "label": "Email provider", "value": "down", "tone": "crit" }]
+    },
+    {
+      "title": "Orders are still accepted",
+      "text": "Two customers order. Each order and its outbox row are saved, and checkout succeeds as normal.",
+      "why": { "decision": "outbox-table" },
+      "actions": [
+        { "type": "send", "from": "customer", "to": "order", "label": "POST /orders", "kind": "data" },
+        { "type": "send", "from": "order", "to": "db", "label": "order + outbox row", "kind": "data" },
+        {
+          "type": "addRow",
+          "id": "n-102",
+          "values": { "id": "n-102", "order": "o-5002", "status": "PENDING", "attempts": "0", "next": "now" }
+        },
+        {
+          "type": "addRow",
+          "id": "n-103",
+          "values": { "id": "n-103", "order": "o-5003", "status": "PENDING", "attempts": "0", "next": "now" }
+        },
+        { "type": "send", "from": "order", "to": "customer", "label": "201 Created", "kind": "ack" }
+      ]
+    },
+    {
+      "title": "Send fails",
+      "text": "The Notifier's call times out after 5 seconds. It records the attempt and sets the next try 5 seconds later.",
+      "why": {
+        "provenance": "inferred",
+        "text": "Backing off stops the Notifier hammering a provider that is down, while still retrying soon after it recovers.",
+        "basis": "Section 4.1 specifies exponential backoff capped at 5 minutes, but does not say why."
+      },
+      "ref": "4.1",
+      "actions": [
+        { "type": "send", "from": "notifier", "to": "email", "label": "email", "kind": "error", "drop": true },
+        { "type": "setCell", "row": "n-102", "column": "attempts", "value": "1" },
+        { "type": "setCell", "row": "n-102", "column": "next", "value": "+5 s" }
+      ]
+    },
+    {
+      "title": "Retries back off",
+      "text": "Each failure doubles the wait: 5 s, 10 s, 20 s, up to 5 minutes. Both rows keep waiting.",
+      "ref": "4.1",
+      "actions": [
+        { "type": "note", "node": "notifier", "text": "5 s → 10 s → 20 s … 5 min" },
+        { "type": "setCell", "row": "n-102", "column": "attempts", "value": "4" },
+        { "type": "setCell", "row": "n-102", "column": "next", "value": "+40 s" },
+        { "type": "setCell", "row": "n-103", "column": "attempts", "value": "3" },
+        { "type": "setCell", "row": "n-103", "column": "next", "value": "+20 s" }
+      ]
+    },
+    {
+      "title": "Provider recovers",
+      "text": "The provider comes back. At each row's next attempt the email goes out and the row is marked SENT.",
+      "ref": "4.1",
+      "actions": [
+        { "type": "up", "node": "email" },
+        { "type": "fact", "label": "Email provider", "value": "up", "tone": "ok" },
+        { "type": "send", "from": "notifier", "to": "email", "label": "2 emails", "kind": "data" },
+        { "type": "send", "from": "email", "to": "notifier", "label": "accepted", "kind": "ack" },
+        { "type": "send", "from": "notifier", "to": "db", "label": "status = SENT", "kind": "data" },
+        { "type": "setCell", "row": "n-102", "column": "status", "value": "SENT" },
+        { "type": "setCell", "row": "n-103", "column": "status", "value": "SENT" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "expect": [
+    "SEND_NO_EDGE"
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            "b"
+          ]
+        ],
+        "edges": []
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "send",
+                "from": "a",
+                "to": "b",
+                "label": "x",
+                "kind": "data"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

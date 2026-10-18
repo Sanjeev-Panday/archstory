@@ -1,0 +1,103 @@
+{
+  "expect": [
+    "TABLE_UNKNOWN_COLUMN"
+  ],
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            "b"
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "b"
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "addRow",
+                "id": "j1",
+                "values": {
+                  "id": "j1",
+                  "status": "NEW"
+                }
+              }
+            ]
+          },
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": [
+              {
+                "type": "setCell",
+                "row": "j1",
+                "column": "state",
+                "value": "DONE"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "state": {
+      "table": {
+        "title": "jobs",
+        "columns": [
+          {
+            "key": "id",
+            "label": "id",
+            "mono": true
+          },
+          {
+            "key": "status",
+            "label": "status",
+            "tones": {
+              "NEW": "info",
+              "DONE": "ok"
+            },
+            "count": true
+          }
+        ]
+      }
+    }
+  }
+}

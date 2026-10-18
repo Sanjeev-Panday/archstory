@@ -1,0 +1,77 @@
+{
+  "expect": [
+    "LAYOUT_LABEL_OVER_ZONE_TITLE"
+  ],
+  "note": "The edge enters the zone right where its title is drawn.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "x": {
+        "name": "X"
+      },
+      "y": {
+        "name": "Y"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            null,
+            "x",
+            null
+          ],
+          [
+            null,
+            "y",
+            null
+          ]
+        ],
+        "edges": [
+          {
+            "from": "x",
+            "to": "y",
+            "label": "label"
+          }
+        ],
+        "zones": [
+          {
+            "id": "z",
+            "label": "Zone title",
+            "contains": [
+              "y"
+            ]
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

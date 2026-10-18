@@ -1,0 +1,46 @@
+/*
+ * Design tokens. Every colour in the app comes from here.
+ * Light values on :root; dark values for the system setting and for an explicit data-theme="dark".
+ * To rebrand, change these values only.
+ */
+:root {
+  --bg: #EDF0F4;          /* cool grey */
+  --surface: #FFFFFF;
+  --zone: #E2E7EE;
+  --zone-inner: #F4F6F9;
+  --ink: #132033;         /* navy ink */
+  --muted: #586577;
+  --line: #C6CFDB;
+  --accent: #7A1F3D;      /* passport burgundy */
+  --accent-soft: #F4E2E8;
+  --ok: #1D7349;   --ok-soft: #DCF0E4;
+  --warn: #8F5B00; --warn-soft: #FBEAC4;
+  --crit: #B42318; --crit-soft: #FBE0DC;
+  --info: #1E5BA8; --info-soft: #DCE7F6;
+
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
+  --font-body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --radius: 10px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E1420; --surface: #161F2E; --zone: #121A27; --zone-inner: #1A2435;
+    --ink: #E5EBF3; --muted: #93A0B3; --line: #2B3A50;
+    --accent: #E7829F; --accent-soft: #3A1D29;
+    --ok: #63D39C; --ok-soft: #13301F; --warn: #F2BA52; --warn-soft: #382A0E;
+    --crit: #FF8B7B; --crit-soft: #3C1916; --info: #82B4F1; --info-soft: #162844;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E1420; --surface: #161F2E; --zone: #121A27; --zone-inner: #1A2435;
+  --ink: #E5EBF3; --muted: #93A0B3; --line: #2B3A50;
+  --accent: #E7829F; --accent-soft: #3A1D29;
+  --ok: #63D39C; --ok-soft: #13301F; --warn: #F2BA52; --warn-soft: #382A0E;
+  --crit: #FF8B7B; --crit-soft: #3C1916; --info: #82B4F1; --info-soft: #162844;
+  color-scheme: dark;
+}

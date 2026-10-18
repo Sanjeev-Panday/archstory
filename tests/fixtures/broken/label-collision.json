@@ -1,0 +1,79 @@
+{
+  "expect": [
+    "LAYOUT_LABEL_COLLISION"
+  ],
+  "note": "Two diagonals cross at the same midpoint, so their labels sit on each other.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B"
+      },
+      "c": {
+        "name": "C"
+      },
+      "d": {
+        "name": "D"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            null,
+            "b"
+          ],
+          [
+            "c",
+            null,
+            "d"
+          ]
+        ],
+        "edges": [
+          {
+            "from": "a",
+            "to": "d",
+            "label": "first"
+          },
+          {
+            "from": "c",
+            "to": "b",
+            "label": "second"
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

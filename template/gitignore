@@ -1,0 +1,7 @@
+node_modules/
+dist/
+dist-single/
+shots/
+
+# Run traces stay local; the run's events.jsonl is committed
+work/runs/*/trace.jsonl

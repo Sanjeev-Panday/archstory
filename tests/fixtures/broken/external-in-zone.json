@@ -1,0 +1,71 @@
+{
+  "expect": [
+    "LAYOUT_EXTERNAL_IN_ZONE"
+  ],
+  "note": "The zone spans a and c, so it also covers the external box b between them.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Example decision",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "confirmed",
+        "text": "The user said so."
+      }
+    }
+  ],
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      },
+      "b": {
+        "name": "B",
+        "kind": "external"
+      },
+      "c": {
+        "name": "C"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a",
+            "b",
+            "c"
+          ]
+        ],
+        "edges": [],
+        "zones": [
+          {
+            "id": "z",
+            "label": "Zone",
+            "contains": [
+              "a",
+              "c"
+            ]
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "../../schema/json/project.schema.json",
+  "schemaVersion": 2,
+  "title": "Architecture Stories",
+  "eyebrow": "Example project",
+  "description": "A sample diagram made from evals/designs/tiny/design.md: the format the agent produces. Replace it with your own diagrams.",
+  "order": ["order-notifications"]
+}

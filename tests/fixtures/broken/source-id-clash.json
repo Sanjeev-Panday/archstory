@@ -1,0 +1,91 @@
+{
+  "expect": [
+    "SOURCE_ID_CLASH"
+  ],
+  "note": "A hand-edited index: the source id \"s-1\" equals a section id of design, so the bare ref \"s-1\" is ambiguous.",
+  "decisions": [
+    {
+      "id": "d1",
+      "title": "Decision d1",
+      "choice": "Do it this way.",
+      "why": {
+        "provenance": "sourced",
+        "text": "The source says so.",
+        "ref": "s-1:s-2"
+      }
+    }
+  ],
+  "sourceIndex": {
+    "version": 2,
+    "sources": [
+      {
+        "id": "design",
+        "kind": "design",
+        "from": "design.md",
+        "hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "sections": [
+          {
+            "id": "s-1",
+            "number": "1",
+            "title": "Purpose",
+            "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+          },
+          {
+            "id": "s-overview",
+            "title": "Overview",
+            "hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+          }
+        ]
+      },
+      {
+        "id": "s-1",
+        "kind": "notes",
+        "from": "call.md",
+        "hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+        "sections": [
+          {
+            "id": "s-2",
+            "number": "2",
+            "title": "Retries",
+            "hash": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+          }
+        ]
+      }
+    ]
+  },
+  "diagram": {
+    "id": "fixture",
+    "title": "Fixture",
+    "description": "A test fixture.",
+    "nodes": {
+      "a": {
+        "name": "A"
+      }
+    },
+    "views": [
+      {
+        "id": "main",
+        "title": "Main",
+        "rows": [
+          [
+            "a"
+          ]
+        ],
+        "edges": []
+      }
+    ],
+    "stories": [
+      {
+        "id": "s",
+        "name": "Story",
+        "steps": [
+          {
+            "title": "Step",
+            "text": "Something happens.",
+            "actions": []
+          }
+        ]
+      }
+    ]
+  }
+}
